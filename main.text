@@ -1,0 +1,483 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> DROP DATABASE IF EXISTS university_db;
+Query OK, 5 rows affected (0.04 sec)
+
+mysql>
+mysql> CREATE DATABASE university_db;
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> USE university_db;
+Database changed
+mysql>
+mysql>  CREATE TABLE student(
+    ->     stud_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     first_name VARCHAR(30) NOT NULL,
+    ->     last_name VARCHAR(30) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE,
+    ->     birthdate DATE,
+    ->     enroll_date DATE
+    ->     );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE department(
+    ->     dept_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     dept_name VARCHAR(50) NOT NULL
+    ->     );
+Query OK, 0 rows affected (0.01 sec)
+
+mysql>
+mysql> CREATE TABLE course(
+    ->     course_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     course_name VARCHAR(30),
+    ->     dept_id INT,
+    ->     credits INT,
+    ->     FOREIGN KEY (dept_id) REFERENCES department (dept_id)
+    ->     );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql>  CREATE TABLE instructor(
+    ->     instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     first_name VARCHAR(30) NOT NULL,
+    ->     last_name VARCHAR(30) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE,
+    ->     dept_id INT,
+    ->     FOREIGN KEY (dept_id) REFERENCES department (dept_id)
+    ->     );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CREATE TABLE enrollment(
+    ->     enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     stud_id INT NOT NULL,
+    ->     course_id INT NOT NULL,
+    ->     enroll_date DATE,
+    ->     FOREIGN KEY (stud_id) REFERENCES student (stud_id),
+    ->     FOREIGN KEY (course_id) REFERENCES course (course_id)
+    ->     );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO department(dept_name) VALUES
+    -> ('Computer Science'),
+    -> ('Mathematics'),
+    -> ('Information Technology'),
+    -> ('Mechanical Engineering'),
+    -> ('Civil Engineering'),
+    -> ('Electronics'),
+    -> ('Physics'),
+    -> ('Chemistry'),
+    -> ('Management'),
+    -> ('Artificial Intelligence');
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO student (first_name, last_name, email, birthdate, enroll_date)
+    -> VALUES
+    -> ('Aarav', 'Shah', 'aarav@gmail.com', '2003-05-12', '2020-06-15'),
+    -> ('Riya', 'Patel', 'riya@gmail.com', '2004-02-20', '2021-07-10'),
+    -> ('Rahul', 'Mehta', 'rahul@gmail.com', '2003-09-18', '2022-06-20'),
+    -> ('Priya', 'Desai', 'priya@gmail.com', '2004-11-25', '2023-07-15'),
+    -> ('Karan', 'Joshi', 'karan@gmail.com', '2003-03-10', '2020-08-01'),
+    -> ('Neha', 'Trivedi', 'neha@gmail.com', '2004-07-22', '2021-06-12'),
+    -> ('Arjun', 'Parmar', 'arjun@gmail.com', '2003-12-05', '2022-08-10'),
+    -> ('Isha', 'Thakkar', 'isha@gmail.com', '2004-04-14', '2023-06-18'),
+    -> ('Dev', 'Patel', 'dev@gmail.com', '2003-08-30', '2024-07-01'),
+    -> ('Mira', 'Shah', 'mira@gmail.com', '2004-01-16', '2025-06-10');
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO course (course_name, dept_id, credits)
+    -> VALUES
+    -> ('Introduction to SQL', 1, 4),
+    -> ('Data Structures', 1, 5),
+    -> ('Mathematics', 2, 4),
+    -> ('Calculus', 2, 3),
+    -> ('Python Programming', 1, 5),
+    -> ('Web Development', 3, 4),
+    -> ('Java Programming', 1, 5),
+    -> ('Physics', 7, 3),
+    -> ('Database Design', 1, 4),
+    -> ('Machine Learning', 10, 5);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO instructor (first_name, last_name, email, dept_id)
+    -> VALUES
+    -> ('Amit', 'Sharma', 'amit@gmail.com', 1),
+    -> ('Neha', 'Patel', 'neha.i@gmail.com', 1),
+    -> ('Raj', 'Mehta', 'raj@gmail.com', 2),
+    -> ('Priya', 'Shah', 'priya.i@gmail.com', 3),
+    -> ('Kunal', 'Desai', 'kunal@gmail.com', 1),
+    -> ('khushi', 'Joshi', 'khushi@gmail.com', 2),
+    -> ('Vikas', 'Trivedi', 'vikas@gmail.com', 7),
+    -> ('Rohan', 'Parmar', 'rohan@gmail.com', 3),
+    -> ('Sneha', 'Thakkar', 'sneha@gmail.com', 10),
+    -> ('Jay', 'Patel', 'jay@gmail.com', 1);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO enrollment (stud_id, course_id, enroll_date)
+    -> VALUES
+    -> (1, 1, '2020-06-15'),
+    -> (1, 2, '2020-06-16'),
+    -> (2, 1, '2021-07-10'),
+    -> (3, 1, '2022-06-20'),
+    -> (4, 1, '2023-07-15'),
+    -> (5, 1, '2020-08-01'),
+    -> (6, 1, '2021-06-12'),
+    -> (7, 3, '2022-08-10'),
+    -> (8, 4, '2023-06-18'),
+    -> (9, 5, '2024-07-01');
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM department;
++---------+-------------------------+
+| dept_id | dept_name               |
++---------+-------------------------+
+|       1 | Computer Science        |
+|       2 | Mathematics             |
+|       3 | Information Technology  |
+|       4 | Mechanical Engineering  |
+|       5 | Civil Engineering       |
+|       6 | Electronics             |
+|       7 | Physics                 |
+|       8 | Chemistry               |
+|       9 | Management              |
+|      10 | Artificial Intelligence |
++---------+-------------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM student;
++---------+------------+-----------+-----------------+------------+-------------+
+| stud_id | first_name | last_name | email           | birthdate  | enroll_date |
++---------+------------+-----------+-----------------+------------+-------------+
+|       1 | Aarav      | Shah      | aarav@gmail.com | 2003-05-12 | 2020-06-15  |
+|       2 | Riya       | Patel     | riya@gmail.com  | 2004-02-20 | 2021-07-10  |
+|       3 | Rahul      | Mehta     | rahul@gmail.com | 2003-09-18 | 2022-06-20  |
+|       4 | Priya      | Desai     | priya@gmail.com | 2004-11-25 | 2023-07-15  |
+|       5 | Karan      | Joshi     | karan@gmail.com | 2003-03-10 | 2020-08-01  |
+|       6 | Neha       | Trivedi   | neha@gmail.com  | 2004-07-22 | 2021-06-12  |
+|       7 | Arjun      | Parmar    | arjun@gmail.com | 2003-12-05 | 2022-08-10  |
+|       8 | Isha       | Thakkar   | isha@gmail.com  | 2004-04-14 | 2023-06-18  |
+|       9 | Dev        | Patel     | dev@gmail.com   | 2003-08-30 | 2024-07-01  |
+|      10 | Mira       | Shah      | mira@gmail.com  | 2004-01-16 | 2025-06-10  |
++---------+------------+-----------+-----------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM course;
++-----------+---------------------+---------+---------+
+| course_id | course_name         | dept_id | credits |
++-----------+---------------------+---------+---------+
+|         1 | Introduction to SQL |       1 |       4 |
+|         2 | Data Structures     |       1 |       5 |
+|         3 | Mathematics         |       2 |       4 |
+|         4 | Calculus            |       2 |       3 |
+|         5 | Python Programming  |       1 |       5 |
+|         6 | Web Development     |       3 |       4 |
+|         7 | Java Programming    |       1 |       5 |
+|         8 | Physics             |       7 |       3 |
+|         9 | Database Design     |       1 |       4 |
+|        10 | Machine Learning    |      10 |       5 |
++-----------+---------------------+---------+---------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM instructor;
++---------------+------------+-----------+-------------------+---------+
+| instructor_id | first_name | last_name | email             | dept_id |
++---------------+------------+-----------+-------------------+---------+
+|             1 | Amit       | Sharma    | amit@gmail.com    |       1 |
+|             2 | Neha       | Patel     | neha.i@gmail.com  |       1 |
+|             3 | Raj        | Mehta     | raj@gmail.com     |       2 |
+|             4 | Priya      | Shah      | priya.i@gmail.com |       3 |
+|             5 | Kunal      | Desai     | kunal@gmail.com   |       1 |
+|             6 | khushi     | Joshi     | khushi@gmail.com  |       2 |
+|             7 | Vikas      | Trivedi   | vikas@gmail.com   |       7 |
+|             8 | Rohan      | Parmar    | rohan@gmail.com   |       3 |
+|             9 | Sneha      | Thakkar   | sneha@gmail.com   |      10 |
+|            10 | Jay        | Patel     | jay@gmail.com     |       1 |
++---------------+------------+-----------+-------------------+---------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM enrollment;
++---------------+---------+-----------+-------------+
+| enrollment_id | stud_id | course_id | enroll_date |
++---------------+---------+-----------+-------------+
+|             1 |       1 |         1 | 2020-06-15  |
+|             2 |       1 |         2 | 2020-06-16  |
+|             3 |       2 |         1 | 2021-07-10  |
+|             4 |       3 |         1 | 2022-06-20  |
+|             5 |       4 |         1 | 2023-07-15  |
+|             6 |       5 |         1 | 2020-08-01  |
+|             7 |       6 |         1 | 2021-06-12  |
+|             8 |       7 |         3 | 2022-08-10  |
+|             9 |       8 |         4 | 2023-06-18  |
+|            10 |       9 |         5 | 2024-07-01  |
++---------------+---------+-----------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM student WHERE YEAR(enroll_date) > 2022;
++---------+------------+-----------+-----------------+------------+-------------+
+| stud_id | first_name | last_name | email           | birthdate  | enroll_date |
++---------+------------+-----------+-----------------+------------+-------------+
+|       4 | Priya      | Desai     | priya@gmail.com | 2004-11-25 | 2023-07-15  |
+|       8 | Isha       | Thakkar   | isha@gmail.com  | 2004-04-14 | 2023-06-18  |
+|       9 | Dev        | Patel     | dev@gmail.com   | 2003-08-30 | 2024-07-01  |
+|      10 | Mira       | Shah      | mira@gmail.com  | 2004-01-16 | 2025-06-10  |
++---------+------------+-----------+-----------------+------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT c.course_name, d.dept_name FROM course c
+    -> INNER JOIN department d
+    -> ON c.dept_id = d.dept_id WHERE d.dept_name = 'Mathematics'
+    -> LIMIT 5;
++-------------+-------------+
+| course_name | dept_name   |
++-------------+-------------+
+| Mathematics | Mathematics |
+| Calculus    | Mathematics |
++-------------+-------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT c.course_name, COUNT(e.stud_id) AS total_students FROM course c
+    -> INNER JOIN enrollment e
+    -> ON c.course_id = e.course_id GROUP BY c.course_id, c.course_name
+    -> HAVING COUNT(e.stud_id) > 5;
++---------------------+----------------+
+| course_name         | total_students |
++---------------------+----------------+
+| Introduction to SQL |              6 |
++---------------------+----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT e.stud_id FROM enrollment e
+    -> INNER JOIN course c
+    -> ON e.course_id = c.course_id
+    -> WHERE c.course_name IN ('Introduction to SQL', 'Data Structures')
+    -> GROUP BY e.stud_id
+    -> HAVING COUNT(DISTINCT c.course_name) = 2;
++---------+
+| stud_id |
++---------+
+|       1 |
++---------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT e.stud_id  FROM enrollment e
+    -> INNER JOIN course c
+    -> ON e.course_id = c.course_id
+    -> WHERE c.course_name IN ('Introduction to SQL', 'Data Structures');
++---------+
+| stud_id |
++---------+
+|       1 |
+|       2 |
+|       3 |
+|       4 |
+|       5 |
+|       6 |
+|       1 |
++---------+
+7 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT AVG(credits) AS avg_credits
+    -> FROM course;
++-------------+
+| avg_credits |
++-------------+
+|      4.2000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT c.course_name, COUNT(e.stud_id) AS total_students
+    -> FROM course c
+    -> LEFT JOIN enrollment e
+    -> ON c.course_id = e.course_id
+    -> GROUP BY c.course_id, c.course_name;
++---------------------+----------------+
+| course_name         | total_students |
++---------------------+----------------+
+| Introduction to SQL |              6 |
+| Data Structures     |              1 |
+| Mathematics         |              1 |
+| Calculus            |              1 |
+| Python Programming  |              1 |
+| Web Development     |              0 |
+| Java Programming    |              0 |
+| Physics             |              0 |
+| Database Design     |              0 |
+| Machine Learning    |              0 |
++---------------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT e.stud_id, c.course_name
+    -> FROM enrollment e
+    -> INNER JOIN course c
+    -> ON e.course_id = c.course_id;
++---------+---------------------+
+| stud_id | course_name         |
++---------+---------------------+
+|       1 | Introduction to SQL |
+|       1 | Data Structures     |
+|       2 | Introduction to SQL |
+|       3 | Introduction to SQL |
+|       4 | Introduction to SQL |
+|       5 | Introduction to SQL |
+|       6 | Introduction to SQL |
+|       7 | Mathematics         |
+|       8 | Calculus            |
+|       9 | Python Programming  |
++---------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT e.stud_id, c.course_name
+    -> FROM enrollment e
+    -> LEFT JOIN course c
+    -> ON e.course_id = c.course_id;
++---------+---------------------+
+| stud_id | course_name         |
++---------+---------------------+
+|       1 | Introduction to SQL |
+|       1 | Data Structures     |
+|       2 | Introduction to SQL |
+|       3 | Introduction to SQL |
+|       4 | Introduction to SQL |
+|       5 | Introduction to SQL |
+|       6 | Introduction to SQL |
+|       7 | Mathematics         |
+|       8 | Calculus            |
+|       9 | Python Programming  |
++---------+---------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT first_name, last_name
+    -> FROM student
+    -> WHERE stud_id IN (SELECT stud_id FROM enrollment WHERE course_id IN
+    ->     (SELECT course_id FROM enrollment GROUP BY course_id HAVING COUNT(stud_id) > 5)
+    -> );
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Aarav      | Shah      |
+| Riya       | Patel     |
+| Rahul      | Mehta     |
+| Priya      | Desai     |
+| Karan      | Joshi     |
+| Neha       | Trivedi   |
++------------+-----------+
+6 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT stud_id, first_name, enroll_date, YEAR(enroll_date) AS enrollment_year
+    -> FROM student;
++---------+------------+-------------+-----------------+
+| stud_id | first_name | enroll_date | enrollment_year |
++---------+------------+-------------+-----------------+
+|       1 | Aarav      | 2020-06-15  |            2020 |
+|       2 | Riya       | 2021-07-10  |            2021 |
+|       3 | Rahul      | 2022-06-20  |            2022 |
+|       4 | Priya      | 2023-07-15  |            2023 |
+|       5 | Karan      | 2020-08-01  |            2020 |
+|       6 | Neha       | 2021-06-12  |            2021 |
+|       7 | Arjun      | 2022-08-10  |            2022 |
+|       8 | Isha       | 2023-06-18  |            2023 |
+|       9 | Dev        | 2024-07-01  |            2024 |
+|      10 | Mira       | 2025-06-10  |            2025 |
++---------+------------+-------------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT instructor_id, CONCAT(first_name, ' ', last_name) AS full_name
+    -> FROM instructor;
++---------------+---------------+
+| instructor_id | full_name     |
++---------------+---------------+
+|             1 | Amit Sharma   |
+|             2 | Neha Patel    |
+|             3 | Raj Mehta     |
+|             4 | Priya Shah    |
+|             5 | Kunal Desai   |
+|             6 | khushi Joshi  |
+|             7 | Vikas Trivedi |
+|             8 | Rohan Parmar  |
+|             9 | Sneha Thakkar |
+|            10 | Jay Patel     |
++---------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT enrollment_id, stud_id, course_id, enroll_date, COUNT(*) OVER (ORDER BY enroll_date, enrollment_id) AS running_total
+    -> FROM enrollment;
++---------------+---------+-----------+-------------+---------------+
+| enrollment_id | stud_id | course_id | enroll_date | running_total |
++---------------+---------+-----------+-------------+---------------+
+|             1 |       1 |         1 | 2020-06-15  |             1 |
+|             2 |       1 |         2 | 2020-06-16  |             2 |
+|             6 |       5 |         1 | 2020-08-01  |             3 |
+|             7 |       6 |         1 | 2021-06-12  |             4 |
+|             3 |       2 |         1 | 2021-07-10  |             5 |
+|             4 |       3 |         1 | 2022-06-20  |             6 |
+|             8 |       7 |         3 | 2022-08-10  |             7 |
+|             9 |       8 |         4 | 2023-06-18  |             8 |
+|             5 |       4 |         1 | 2023-07-15  |             9 |
+|            10 |       9 |         5 | 2024-07-01  |            10 |
++---------------+---------+-----------+-------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT stud_id, first_name, last_name, enroll_date,
+    ->        CASE
+    ->            WHEN enroll_date < DATE_SUB(CURDATE(), INTERVAL 4 YEAR)
+    ->            THEN 'Senior'
+    ->            ELSE 'Junior'
+    ->        END AS student_status
+    -> FROM student;
++---------+------------+-----------+-------------+----------------+
+| stud_id | first_name | last_name | enroll_date | student_status |
++---------+------------+-----------+-------------+----------------+
+|       1 | Aarav      | Shah      | 2020-06-15  | Senior         |
+|       2 | Riya       | Patel     | 2021-07-10  | Senior         |
+|       3 | Rahul      | Mehta     | 2022-06-20  | Senior         |
+|       4 | Priya      | Desai     | 2023-07-15  | Junior         |
+|       5 | Karan      | Joshi     | 2020-08-01  | Senior         |
+|       6 | Neha       | Trivedi   | 2021-06-12  | Senior         |
+|       7 | Arjun      | Parmar    | 2022-08-10  | Senior         |
+|       8 | Isha       | Thakkar   | 2023-06-18  | Junior         |
+|       9 | Dev        | Patel     | 2024-07-01  | Junior         |
+|      10 | Mira       | Shah      | 2025-06-10  | Junior         |
++---------+------------+-----------+-------------+----------------+
+10 rows in set (0.00 sec)
